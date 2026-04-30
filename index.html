@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Moderne Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a, #2b2b2b, #1f1f1f);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      color: #e5e5e5;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #bbb;
+      margin-bottom: 50px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(30, 30, 30, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 16px;
+      transition: 0.3s;
+      border: 1px solid rgba(255,255,255,0.08);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card:hover {
+      transform: translateY(-5px) scale(1.03);
+      border-color: rgba(255,255,255,0.3);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(50, 47, 47, 0.5);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Die Wichtigsten Namen</h1>
+  <p></p>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer>
+  <p>©9M Spitznamen verein</p>
+</footer>
+<script>
+  const data = [
+    {title: "Abalang", text: "auch genannt Geier Mit Glatze"},
+    {title: "Palang", text: "Er hat nur einen Namen"},
+    {title: "Annegret", text: "Raucherlunge, alte Schachtel"},
+    {title: "Hexe", text: "Hat Stiefel, Hexenhaare "},
+    {title: "Ungetüm", text: "Zircle und jetzt auch noch Frau Malzahn (WtF)"},
+    {title: "**t**", text: "(...)"},
+    {title: "Der Volle Hamster", text: "Hamster, isst gerne Duplo und heißt auch Carola"},
+    {title: "Burak", text: "Auch: der Törke, sagt gerne Das ist Raigebait"},
+    {title: "Lennard", text: "Spielt gerne Geige"},
+    {title: "Lichiln", text: "Fährt gerne Fahrrad"},
+    {title: "Käsemann", text: "Mag gerne Käse"},
+    {title: "Mäuk", text: "og"},
+    {title: "Zwalink", text: "Bisschen verpeilt...."},
+    {title: "W-Fuß", text: "Auch genannt: Crack-Fuß, chillt gerne an der Oker"},
+    {title: "typischer gogus", text: "Von Mangoogus bis Moingogus gibt es alles"},
+    {title: "Scheifer Rücken", text: "Schie-rü, stinmitz: immer gut gelaunt und freundlich"}
+  ];
+
+  const grid = document.getElementById("grid");
+
+  data.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<h3>${item.title}</h3><p>${item.text}</p>`;
+    grid.appendChild(card);
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  });
+
+  document.querySelectorAll('.card').forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
